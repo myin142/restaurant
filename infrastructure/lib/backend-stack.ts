@@ -12,6 +12,7 @@ const backendDistPath = fileURLToPath(new URL('../../backend/dist', import.meta.
 export class BackendStack extends Stack {
   public readonly handler: Function;
   public readonly configHandler: Function;
+  public readonly updateConfigHandler: Function;
   public readonly ordersTable: Table;
   public readonly reservationsTable: Table;
   public readonly configTable: Table;
@@ -52,6 +53,12 @@ export class BackendStack extends Stack {
       removalPolicy: RemovalPolicy.DESTROY,
     });
 
+    const updateConfigLogGroup = new LogGroup(this, 'UpdateConfigHandlerLogGroup', {
+      logGroupName: '/aws/lambda/restaurant-config-update',
+      retention: RetentionDays.ONE_MONTH,
+      removalPolicy: RemovalPolicy.DESTROY,
+    });
+
     const executionRole = new Role(this, 'HandlerExecutionRole', {
       roleName: 'restaurant-api-exec',
       assumedBy: new ServicePrincipal('lambda.amazonaws.com'),
@@ -61,7 +68,7 @@ export class BackendStack extends Stack {
     });
     this.ordersTable.grantReadWriteData(executionRole);
     this.reservationsTable.grantReadWriteData(executionRole);
-    this.configTable.grantReadData(executionRole);
+    this.configTable.grantReadWriteData(executionRole);
 
     if (!existsSync(backendDistPath)) {
       throw new Error(
@@ -100,10 +107,28 @@ export class BackendStack extends Stack {
       },
     });
 
+    this.updateConfigHandler = new Function(this, 'UpdateConfigHandler', {
+      functionName: 'restaurant-config-update',
+      description: 'Updates the restaurant configuration',
+      runtime: Runtime.NODEJS_22_X,
+      code: Code.fromAsset(backendDistPath),
+      handler: 'handlers/update-config.handler',
+      memorySize: 256,
+      timeout: Duration.seconds(10),
+      role: executionRole,
+      logGroup: updateConfigLogGroup,
+      environment: {
+        CONFIG_TABLE_NAME: this.configTable.tableName,
+      },
+    });
+
     new CfnOutput(this, 'OrdersTableName', { value: this.ordersTable.tableName });
     new CfnOutput(this, 'ReservationsTableName', { value: this.reservationsTable.tableName });
     new CfnOutput(this, 'ConfigTableName', { value: this.configTable.tableName });
     new CfnOutput(this, 'HandlerFunctionName', { value: this.handler.functionName });
     new CfnOutput(this, 'ConfigHandlerFunctionName', { value: this.configHandler.functionName });
+    new CfnOutput(this, 'UpdateConfigHandlerFunctionName', {
+      value: this.updateConfigHandler.functionName,
+    });
   }
 }

@@ -14,6 +14,7 @@ new ApiStack(app, 'RestaurantApiStack', {
   description: 'Restaurant platform REST API Gateway',
   handler: backendStack.handler,
   configHandler: backendStack.configHandler,
+  updateConfigHandler: backendStack.updateConfigHandler,
 });
 
 app.synth();

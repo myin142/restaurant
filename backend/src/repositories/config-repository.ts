@@ -1,6 +1,6 @@
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
-import { DynamoDBDocumentClient, GetCommand } from '@aws-sdk/lib-dynamodb';
-import { parseConfig, type RestaurantConfig } from '../models/config.js';
+import { DynamoDBDocumentClient, GetCommand, PutCommand } from '@aws-sdk/lib-dynamodb';
+import { configToItem, parseConfig, type RestaurantConfig } from '../models/config.js';
 
 export class ConfigurationNotFoundError extends Error {
   constructor(tableName: string) {
@@ -26,5 +26,16 @@ export class ConfigRepository {
     }
 
     return parseConfig(result.Item);
+  }
+
+  async updateConfig(config: RestaurantConfig): Promise<RestaurantConfig> {
+    await this.client.send(
+      new PutCommand({
+        TableName: this.tableName,
+        Item: { key: CONFIG_ITEM_KEY, ...configToItem(config) },
+      }),
+    );
+
+    return config;
   }
 }

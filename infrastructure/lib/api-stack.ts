@@ -16,6 +16,7 @@ import { Construct } from 'constructs';
 export interface ApiStackProps extends StackProps {
   readonly handler: Function;
   readonly configHandler: Function;
+  readonly updateConfigHandler: Function;
 }
 
 export class ApiStack extends Stack {
@@ -53,9 +54,9 @@ export class ApiStack extends Stack {
       },
     });
 
-    this.api.root
-      .addResource('config')
-      .addMethod('GET', new LambdaIntegration(props.configHandler));
+    const configResource = this.api.root.addResource('config');
+    configResource.addMethod('GET', new LambdaIntegration(props.configHandler));
+    configResource.addMethod('PUT', new LambdaIntegration(props.updateConfigHandler));
     this.api.root.addMethod('ANY', integration);
     this.api.root.addProxy({ defaultIntegration: integration, anyMethod: true });
 
