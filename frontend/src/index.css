@@ -1,0 +1,105 @@
+:root {
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  line-height: 1.5;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background-color: #f6f5f3;
+  color: #1f1d1a;
+}
+
+.settings-page {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.settings-page h1 {
+  font-size: 1.6rem;
+  margin: 0 0 1.5rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.field input {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #c9c4bc;
+  border-radius: 6px;
+  font-size: 1rem;
+  background-color: #fff;
+  max-width: 16rem;
+}
+
+.field input[aria-invalid='true'] {
+  border-color: #b42318;
+}
+
+.field-error {
+  margin: 0;
+  color: #b42318;
+  font-size: 0.85rem;
+}
+
+.notice {
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  margin: 1.25rem 0 0;
+}
+
+.notice p {
+  margin: 0 0 0.5rem;
+}
+
+.notice p:last-child {
+  margin-bottom: 0;
+}
+
+.notice-success {
+  background-color: #e7f4e4;
+  color: #1c7c35;
+  border: 1px solid #9fd3a8;
+}
+
+.notice-error {
+  background-color: #fdecea;
+  color: #b42318;
+  border: 1px solid #f0a9a4;
+}
+
+.form-actions {
+  margin-top: 1.5rem;
+}
+
+button {
+  padding: 0.5rem 1.4rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #2f6f4f;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background-color: #265c41;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

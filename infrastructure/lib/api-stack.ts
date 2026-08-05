@@ -2,6 +2,7 @@ import { CfnOutput, RemovalPolicy, Stack, StackProps } from 'aws-cdk-lib';
 import {
   AccessLogFormat,
   CfnAccount,
+  Cors,
   EndpointType,
   LambdaIntegration,
   LogGroupLogDestination,
@@ -46,6 +47,10 @@ export class ApiStack extends Stack {
       restApiName: 'restaurant-api',
       description: 'Restaurant platform REST API',
       endpointTypes: [EndpointType.REGIONAL],
+      defaultCorsPreflightOptions: {
+        allowOrigins: Cors.ALL_ORIGINS,
+        allowMethods: Cors.ALL_METHODS,
+      },
       deployOptions: {
         stageName: 'api',
         accessLogDestination: new LogGroupLogDestination(accessLogGroup),

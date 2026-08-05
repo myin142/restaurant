@@ -41,6 +41,15 @@ pnpm --filter infrastructure synth  # synthesize CDK app
 pnpm --filter infrastructure deploy # deploy stacks to AWS (requires AWS credentials + bootstrap)
 ```
 
+## Frontend configuration
+
+| Variable       | Description                                             | Default |
+| -------------- | ------------------------------------------------------- | ------- |
+| `VITE_API_URL` | Base URL of the REST API (the API Gateway endpoint URL) | `/api`  |
+
+Set `VITE_API_URL` to the deployed API endpoint (the `ApiEndpoint` stack output) so the settings
+page can load and save the restaurant configuration.
+
 ## CI
 
 GitHub Actions (`.github/workflows/ci.yml`) runs install, lint, format check, build, and CDK synth on every push to `main` and on pull requests.

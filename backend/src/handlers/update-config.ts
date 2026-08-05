@@ -1,12 +1,7 @@
 import type { APIGatewayProxyEventV2, APIGatewayProxyResultV2 } from 'aws-lambda';
+import { errorResponse, jsonResponse } from '../http.js';
 import { ConfigurationError, validateConfigInput } from '../models/config.js';
 import { ConfigRepository } from '../repositories/config-repository.js';
-
-const errorResponse = (statusCode: number, message: string): APIGatewayProxyResultV2 => ({
-  statusCode,
-  headers: { 'content-type': 'application/json' },
-  body: JSON.stringify({ error: message }),
-});
 
 const decodeBody = (event: APIGatewayProxyEventV2): string => {
   const body = event.body ?? '';
@@ -35,11 +30,7 @@ export const handler = async (event: APIGatewayProxyEventV2): Promise<APIGateway
     const config = validateConfigInput(parsed);
     const repository = new ConfigRepository(tableName);
     const updated = await repository.updateConfig(config);
-    return {
-      statusCode: 200,
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(updated),
-    };
+    return jsonResponse(200, updated);
   } catch (error) {
     if (error instanceof ConfigurationError) {
       return errorResponse(400, error.message);

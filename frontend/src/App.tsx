@@ -1,10 +1,7 @@
+import SettingsPage from './SettingsPage';
+
 function App() {
-  return (
-    <main>
-      <h1>Restaurant</h1>
-      <p>Frontend application</p>
-    </main>
-  );
+  return <SettingsPage />;
 }
 
 export default App;
