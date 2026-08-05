@@ -1,0 +1,10 @@
+packages:
+  - frontend
+  - backend
+  - infrastructure
+
+allowBuilds:
+  esbuild: true
+
+minimumReleaseAgeExclude:
+  - tsx@4.23.7

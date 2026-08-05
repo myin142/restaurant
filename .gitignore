@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+cdk.out/
+coverage/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# CDK
+cdk.out/
+.cdk.staging/
+
+# Editor/OS
+.vscode/
+.idea/
+.DS_Store
+
+# Local env files
+*.local

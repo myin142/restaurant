@@ -1,0 +1,33 @@
+{
+  "name": "restaurant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Restaurant platform monorepo: React frontend, TypeScript Lambda backend, AWS CDK infrastructure",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.3.0",
+      "onFail": "download"
+    }
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev": "pnpm --filter frontend dev",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "synth": "pnpm --filter infrastructure synth"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.9.0",
+    "prettier": "^3.9.6",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.66.0"
+  }
+}
