@@ -38,6 +38,7 @@ pnpm install
 pnpm --filter frontend dev          # frontend dev server
 pnpm --filter backend build         # compile Lambda functions to dist/
 pnpm --filter infrastructure synth  # synthesize CDK app
+pnpm --filter infrastructure deploy # deploy stacks to AWS (requires AWS credentials + bootstrap)
 ```
 
 ## CI

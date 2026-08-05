@@ -1,11 +1,18 @@
 #!/usr/bin/env node
 import { App } from 'aws-cdk-lib';
-import { RestaurantStack } from '../lib/restaurant-stack.js';
+import { ApiStack } from '../lib/api-stack.js';
+import { BackendStack } from '../lib/backend-stack.js';
 
 const app = new App();
 
-new RestaurantStack(app, 'RestaurantStack', {
-  description: 'Restaurant platform stack',
+const backendStack = new BackendStack(app, 'RestaurantBackendStack', {
+  description:
+    'Restaurant platform backend: DynamoDB tables, Lambda handler, log groups, IAM roles',
+});
+
+new ApiStack(app, 'RestaurantApiStack', {
+  description: 'Restaurant platform REST API Gateway',
+  handler: backendStack.handler,
 });
 
 app.synth();

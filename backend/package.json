@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node scripts/write-dist-package.mjs",
     "clean": "rm -rf dist"
   },
   "devDependencies": {
